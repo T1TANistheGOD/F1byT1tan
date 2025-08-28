@@ -1,0 +1,435 @@
+:root {
+    --main-color: #000000;
+    --bg-color: #ffffff;
+    --accent-color: #e10600;
+    --hover-bg-color: #f0f0f0;
+}
+
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'F1-regular';
+}
+html{
+    font-size:  16px;
+}
+@font-face {  
+    src: url('F1 font/Formula1-Regular_web_0.ttf') format("truetype");
+    font-family: F1-regular;
+}
+@font-face {  
+    src: url('F1 font/Formula1-Bold_web_0.ttf') format("truetype");
+    font-family: F1-bold;
+}
+body {
+    background-color: var(--bg-color);
+    color: var(--main-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header Styles */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: var(--accent-color);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+header .logo img {
+    width: 150px;
+}
+
+header nav ul {
+    display: flex;
+    list-style: none;
+}
+
+header nav ul li {
+    margin-left: 2rem;
+    position: relative;
+}
+
+header nav ul li a {
+    color: var(--bg-color);
+    text-decoration: none;
+    font-size: 1rem;
+    position: relative;
+    padding: .5rem;
+    transition: color 0.3s;
+    font-weight: 500;
+}
+
+header nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--bg-color);
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.005s ease;
+}
+
+header nav ul li a:hover::after,
+header nav ul li a:active::after{
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+main{
+   margin: 4rem 3rem;
+}
+.title{
+    display: flex;
+    flex-direction: column;
+    border-top: 0.60rem solid var(--main-color);
+    border-right: 0.60rem solid var(--main-color);
+    border-top-right-radius: 2rem;
+    padding: .5rem 0 0;
+}
+.title h1{
+    font-size: 4rem;
+    font-weight: 900;
+    font-family: 'F1-bold';
+}
+.title p{
+    font-size: 0.80rem;
+}
+
+/* Footer Styles */
+footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: #000000;  /* Black background color */
+    color: #ffffff;  /* White text color */
+    border-top: 2px solid var(--accent-color);
+    box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.2);
+}
+
+footer p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+/* Drivers Container */
+.drivers-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem;
+}
+
+/* Driver Card Styles */
+.card {
+    flex: 0 0 calc(25.2% - 1rem);
+    background-color: var(--card-bg-color);
+    color: var(--bg-color);
+    border-top: 3px solid var(--main-color);
+    border-right: 3px solid var(--main-color);
+    border-top-right-radius: .5rem;
+    padding: 0 1rem;
+    transition: transform 0.3s, background-color 0.3s;
+    margin: 1.5rem 0;
+}
+.top3{
+    flex: 0 0 calc(33.5% - 1rem);
+    background-color: var(--card-bg-color);
+    color: var(--bg-color);
+    border-top: 3px solid var(--main-color);
+    border-right: 3px solid var(--main-color);
+    border-top-right-radius: .5rem;
+    padding: 0 .75rem;
+    transition: transform 0.3s, background-color 0.3s;
+    margin: 1.5rem 0;
+}
+
+.card:hover,
+.top3:hover{
+    border-top: 3px solid var(--accent-color);
+    border-right: 3px solid var(--accent-color);
+}
+.wc:hover{
+    border-top: 3px solid gold;
+    border-right: 3px solid gold;
+}
+.WDC{
+    display: flex;
+    border-bottom: 1px solid var(--main-color);
+    padding: 1rem 0 1rem;
+    color: #000000;
+    justify-content: space-between;
+    align-items: center;
+}
+.top3 .WDC .rank{
+    font-size: 3rem;
+    font-family: 'F1-bold';
+}
+.card .WDC .rank{
+    font-size: 2.5rem;
+    font-family: 'F1-bold';
+}
+.top3 .WDC .points{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.25rem;
+}
+.card .WDC .points{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.points .pts{
+    color: var(--main-color);
+    font-family: 'F1-bold';
+    font-weight: 900;
+    font-size: 1.2rem;
+}
+.points p{
+    background-color: var(--main-color);
+    color: var(--bg-color);
+    border-radius: 0.5rem;
+    padding: 0.1rem 0.75rem;
+    font-family: 'F1-bold';
+    width: fit-content;
+}
+.driver{
+    display: flex;
+    border-bottom: 1px solid var(--main-color);
+    padding: 1rem 0 1rem;
+    color: #000000;
+    justify-content: space-between;
+    align-items: center;
+}
+.top3 .driver .name{
+    font-size: 1.25rem;
+}
+.card .driver .name{
+    font-size: 1.1rem;
+}
+.top3 .driver img{
+    width: 4rem;
+    height: 2.5rem;
+    border: 2px solid #000000;
+    border-radius: 5px;
+}
+.card .driver img{
+    width: 3.5rem;
+    height: 2.25rem;
+    border: 2px solid #000000;
+    border-radius: 5px;
+}
+.top3 .team{
+    color: #000000;
+    opacity: 0.65;
+    margin: 1rem 0 1rem;
+    font-size: 0.75rem;
+}
+.card .team{
+    color: #000000;
+    opacity: 0.65;
+    margin: 1rem 0 1rem;
+    font-size: 0.65rem;
+}
+.imgs{
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+.imgs .imga{
+    width: 6rem;
+    height: 6rem;
+}
+
+.top3 .imgs .imgb{
+    width: 70%;
+}
+.card .imgs .imgb{
+    width: 65%;
+}
+
+
+
+@media (max-width: 1200px) {
+    .top3 {
+        flex: 0 0 calc(33.2% - 1rem);
+    }
+    .card {
+        flex: 0 0 calc(33.5% - 1rem);
+    }
+}
+
+@media (max-width: 990px) {
+    .top3,.card {
+        flex: 0 0 calc(50% - 1rem);
+    }
+    .top3 .WDC .rank{
+        font-size: 2.5rem;
+        font-family: 'F1-bold';
+    }
+    .top3 .WDC .points{
+        font-size: 1rem;
+    }
+    .top3 .driver .name{
+        font-size: 1rem;
+    }
+    .top3 .driver ,.card .driver{
+        height: 70px;
+    }
+    .top3 .driver img{
+        width: 3.5rem;
+        height: 2.25rem;
+        border: 2px solid #000000;
+        border-radius: 5px;
+    }
+    .imgs .imga{
+        width: 4rem;
+        height: 4rem;
+    }
+    .top3 .imgs .imgb{
+        width:63.6%;
+    }
+}
+
+@media (max-width: 780px) {
+    .top3 {
+        flex: 0 0 calc(50% - 1rem);
+    }
+    .card {
+        flex: 0 0 calc(50% - 1rem);
+    }
+    
+    header nav ul li {
+        margin-left: 0.5rem;
+    }
+    
+    header nav ul li a {
+        font-size: 0.5rem;
+    }
+    
+    .title h1 {
+        font-size: 2rem;
+    }
+    
+    .title p {
+        font-size: 0.5rem;
+    }
+}
+@media (max-width: 630px) {
+    .top3 {
+        flex: 0 0 calc(100% - 1rem);
+    }
+    .card {
+        flex: 0 0 calc(100% - 1rem);
+    }
+    
+    header nav ul li {
+        margin-left: 1rem;
+    }
+    
+    header nav ul li a {
+        font-size: 0.9rem;
+    }
+    
+    .title h1 {
+        font-size: 3rem;
+    }
+    
+    .title p {
+        font-size: 0.7rem;
+    }
+}
+@media (max-width: 480px) {
+    .top3 {
+        flex: 0 0 calc(100% - 2rem);
+        padding: 0 0.75rem;
+    }
+    .card {
+        flex: 0 0 calc(100% - 2rem);
+        padding: 0 0.75rem;
+    }
+    
+    header nav ul li a {
+        font-size: 0.75rem;
+    }
+    header .logo img {
+        width: 80px;
+    }
+    
+    .title h1 {
+        font-size: 2.5rem;
+    }
+    
+    .title p {
+        font-size: 0.6rem;
+    }
+    .imgs .imga{
+        width: 4rem;
+        height: 4rem;
+    }
+    .driver{
+        width: 280px;
+    }
+}
+
+@media (max-width: 430px) {
+    .top3 {
+        flex: 0 0 calc(100% - 2rem);
+        padding: 0 .65rem;
+    }
+    
+    header nav ul li a {
+        font-size: 0.45rem;
+    }
+    
+    .title h1 {
+        font-size: 1.5rem;
+    }
+    
+    .title p {
+        font-size: 0.45rem;
+    }    
+}
+@media (max-width: 350px) {
+    .top3 {
+        flex: 0 0 calc(100% - 1.5rem);
+        padding: 0 0.5rem;
+    }
+    .card {
+        flex: 0 0 calc(100% - 1.5rem);
+        padding: 0 0.5rem;
+    }
+    
+    header nav ul li a {
+        font-size: 0.7rem;
+    }
+    
+    .title h1 {
+        font-size: 2rem;
+    }
+    
+    .title p {
+        font-size: 0.5rem;
+    }
+    
+    .top img {
+        width: 3.5rem;
+        height: 2rem;
+    }
+    
+    .date .day {
+        font-size: 1.25rem;
+    }
+}
+
